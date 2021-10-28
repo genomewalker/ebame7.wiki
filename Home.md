@@ -85,13 +85,15 @@ This will results in the following display:
 <img src="images/agnostos-pan-2.png" width=60% height=60%>
 </p>
 
-Do you see something weird?
+Do you see something weird? Let's look at it a bit closer...
+
 
 <p align="center">
-<img src="images/agnostos-pan-3.png" width=30% height=30%>
+<img src="images/agnostos-pan-3.png" width=60% height=60%>
 </p>
 
-Let's look at it a bit closer...
+Here is where you can see that gene clustering is not an easy process. This is a tiny example, but when scaling it up to millions or billions of proteins it gets very complicated to set the boundaries where to partition. 
+
 
 <p align="center">
 <img src="images/agnostos-pan-6.png" width=50% height=50%>
