@@ -73,21 +73,20 @@ anvi-display-pan -g Enterococcus-GENOMES.db \
 --title "Enterococccus Pan"
 ```
 
-Now we can explore a bit. We have two layers with the results from AGNOSTOS, `AGNOSTOS number of clusters` and `Agnostos categories`. If we  First let's sort the splits by the proportion of Knowns:
+We have two layers (`AGNOSTOS number of clusters` and `Agnostos categories`) with the results from AGNOSTOS. The first one contains the number of gene clusters from AGNOSTOS contained in a gene cluster from anvi'o (now it sounds kind of confusing); and the second layer contains the proportions of AGNOSTOS gene cluster categories in a gene cluster from AGNOSTOS (what... a gene cluster can have multiple categories... yes _C'est la vie_). Let's do a first exploration by sorting the splits by the proportion of Knowns:
 
 <img src="images/agnostos-pan-1.png" width=50% height=50%>
 
-
 This will results in the following display:
-
 
 <img src="images/agnostos-pan-2.png" width=60% height=60%>
 
-
-We will have a layer 
+Do you see something weird?
 
 <img src="images/agnostos-pan-3.png" width=30% height=30%>
 
+
+Let's look at it a bit closer...
 
 <img src="images/agnostos-pan-6.png" width=50% height=50%>
 
