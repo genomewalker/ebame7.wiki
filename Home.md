@@ -1,14 +1,14 @@
 Welcome to the ebame6 wiki!
 
-In this tutorial we will use the newly additions to anvi'o that let us import data from AGNOSTOS. First we will follow the tutorial [here](). 
+In this tutorial, we will use the new additions to anvi'o that let us import data from AGNOSTOS. First, we will follow the tutorial [here](https://merenlab.org/2021/05/28/agnostos/) and then we will continue with the little exploration in the R project found [here](). 
 
-Then we will continue by using the pangenomics workflow, learn how to integrate the AGNOSTOS results into a pangenomic DB and explore the differences between the gene clusters produced by anvi'o and AGNOSTOS. Both methods use  different approaches to cluster and validate gene clusters. Finally, we will select all the SCGs that belong to the category Genomic Unknowns and explore them using the data we have in AGNOSTOS. We aim to solve questions like, where are they found, are they found across the tree of life? The point of this hands on is to show that we can exploit those genes of unknown function in very different ways.
+Then we will continue by using the pangenomics workflow, learn how to integrate the AGNOSTOS results into a pangenomic DB, and explore the differences between the gene clusters produced by anvi'o and AGNOSTOS. Both methods use different approaches to cluster and validate gene clusters. Finally, we will select all the SCGs that belong to the category Genomic Unknowns and explore them using the data we have in AGNOSTOS. We aim to solve questions like, where are they found, are they found across the tree of life? The point of this hands-on is to show that we can exploit those genes of unknown function in very different ways.
 
-## Part1: Importing AGNOSTOS into anvi'o MAGs and pangenomics
+## Part1: Importing AGNOSTOS into anvi'o
 
 For this part please visit the [tutorial](https://merenlab.org/2021/05/28/agnostos/) to learn how to import AGNOSTOS data into anvi'o.
 
-## Part2 : Pangenomics workflow
+## Part2: Pangenomics workflow
 
 We will download the necessary data and use the pangenomics workflow to cluster the genes. Then we will explore the results of AGNOSTOS in pangenomic context.
 
@@ -24,10 +24,10 @@ and uncompress it.
 tar -xvf ebame6-tutorial.tar.gz
 ```
 
-here you will already found an anvi'o PAN genome database with the genes clustered to save time. Basically this is are the same steps as the tutorial from the [IGD](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
+here you will already find an anvi'o PAN genome database with the genes clustered to save time. Basically, this is are the same steps as the tutorial from the [IGD](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
 
 
-> This part can be skipped, but if you are interested on learning how we generated the basic data here are the steps
+> This part can be skipped, but if you are interested in learning how we generated the basic data here are the steps
 
 <details>
   <summary>Click to expand!</summary>
@@ -95,7 +95,7 @@ erere
 
 <img src="images/agnostos-pan-5.png" width=30% height=30%>
 
-Let's see what we can learn from these genes of unknonwn function that are SCGs using the information that AGNOSTOS provides. Let's start our rstudio and clone the project from:
+Let's see what we can learn from these genes of unknown function that are SCGs using the information that AGNOSTOS provides. Let's start our rstudio and clone the project from:
 
 ```bash
 git clone whatver.git
