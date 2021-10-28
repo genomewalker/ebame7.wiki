@@ -1,1 +1,106 @@
 Welcome to the ebame6 wiki!
+
+In this tutorial we will use the newly additions to anvi'o that let us import data from AGNOSTOS. First we will follow the tutorial [here](). 
+
+Then we will continue by using the pangenomics workflow, learn how to integrate the AGNOSTOS results into a pangenomic DB and explore the differences between the gene clusters produced by anvi'o and AGNOSTOS. Both methods use  different approaches to cluster and validate gene clusters. Finally, we will select all the SCGs that belong to the category Genomic Unknowns and explore them using the data we have in AGNOSTOS. We aim to solve questions like, where are they found, are they found across the tree of life? The point of this hands on is to show that we can exploit those genes of unknown function in very different ways.
+
+# Part1: Importing AGNOSTOS into anvi'o MAGs and pangenomics
+
+For this part please visit the [tutorial](https://merenlab.org/2021/05/28/agnostos/) to learn how to import AGNOSTOS data into anvi'o.
+
+# Part2 : Pangenomics workflow
+
+We will download the necessary data and use the pangenomics workflow to cluster the genes. Then we will explore the results of AGNOSTOS in pangenomic context.
+
+Get your anvi'o 7.1 ready and let's download the data.
+
+```bash
+wget http://files.metagenomics.eu/ebame6-tutorial.tar.gz
+```
+
+and uncompress it.
+
+```bash
+tar -xvf ebame6-tutorial.tar.gz
+```
+
+here you will already found an anvi'o PAN genome database with the genes clustered to save time. Basically this is are the same steps as the tutorial from the [IGD](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
+
+
+> This part can be skipped, but if you are interested on learning how we generated the basic data here are the steps
+
+<details>
+  <summary>Click to expand!</summary>
+  
+First we will use the command `anvi-script-add-default-collection` to add all data to a collection named `DEFAULT`:
+
+```bash
+anvi-script-add-default-collection -p PAN/Enterococcus-PAN.db
+```
+
+And then we will get a summary of the pan DB:
+
+```bash
+anvi-summarize -g Enterococcus-GENOMES.db \
+-p PAN/Enterococcus-PAN.db \
+-C DEFAULT \
+-o SUMMARY-Enterococcus
+```
+
+```
+anvi-import-misc-data IGD_agnostos/gene_cluster_additional_data.tsv \
+-p PAN/Enterococcus-PAN.db \
+--target-data-table items \
+--just-do-it
+```
+</details>
+
+
+Once we are in the correct folder, we can import the state to have a beautiful display as described in the [Infant Gut tutorial](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
+
+```
+anvi-import-state -p PAN/Enterococcus-PAN.db \
+                  --state additional-files/state-files/state-pan.json \
+                  --name default
+
+```
+
+Once we have the state imported, is time to visualize the pan DB.
+
+```bash
+anvi-display-pan -g Enterococcus-GENOMES.db \
+-p PAN/Enterococcus-PAN.db \
+--title "Enterococccus Pan"
+```
+
+Now we can explore a bit. We have two layers with the results from AGNOSTOS, `AGNOSTOS number of clusters` and `Agnostos categories`. If we  First let's sort the splits by the proportion of Knowns:
+
+<img src="images/agnostos-pan-1.png" width=50% height=50%>
+
+
+This will results in the following display:
+
+
+<img src="images/agnostos-pan-2.png" width=60% height=60%>
+
+
+We will have a layer 
+
+<img src="images/agnostos-pan-3.png" width=30% height=30%>
+
+
+<img src="images/agnostos-pan-6.png" width=50% height=50%>
+
+erere
+
+<img src="images/agnostos-pan-5.png" width=30% height=30%>
+
+Let's see what we can learn from these genes of unknonwn function that are SCGs using the information that AGNOSTOS provides. Let's start our rstudio and clone the project from:
+
+```bash
+git clone whatver.git
+```
+
+then open the `.Rproj` file and restore the environment
+
+> This has been tested with Rstudio version 3.3.0.
