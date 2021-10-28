@@ -75,24 +75,33 @@ anvi-display-pan -g Enterococcus-GENOMES.db \
 
 We have two layers (`AGNOSTOS number of clusters` and `Agnostos categories`) with the results from AGNOSTOS. The first one contains the number of gene clusters from AGNOSTOS contained in a gene cluster from anvi'o (now it sounds kind of confusing); and the second layer contains the proportions of AGNOSTOS gene cluster categories in a gene cluster from AGNOSTOS (what... a gene cluster can have multiple categories... yes _C'est la vie_). Let's do a first exploration by sorting the splits by the proportion of Knowns:
 
+<p align="center">
 <img src="images/agnostos-pan-1.png" width=50% height=50%>
+</p>
 
 This will results in the following display:
 
+<p align="center">
 <img src="images/agnostos-pan-2.png" width=60% height=60%>
+</p>
 
 Do you see something weird?
 
+<p align="center">
 <img src="images/agnostos-pan-3.png" width=30% height=30%>
-
+</p>
 
 Let's look at it a bit closer...
 
+<p align="center">
 <img src="images/agnostos-pan-6.png" width=50% height=50%>
+</p>
 
 erere
 
+<p align="center">
 <img src="images/agnostos-pan-5.png" width=30% height=30%>
+</p>
 
 Let's see what we can learn from these genes of unknown function that are SCGs using the information that AGNOSTOS provides. Let's start our rstudio and clone the project from:
 
