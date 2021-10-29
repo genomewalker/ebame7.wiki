@@ -130,16 +130,16 @@ Time to dive a bit into the **unknown**... Let's now sort the splits by the Geno
 <img src="images/agnostos-pan-6.png" width=50% height=50%>
 </p>
 
-We will focus on the group of gene clusters that are part of the Genomic Unknowns and also classified by anvi'o as SCGs
+We will focus on the group of gene clusters that are part of the Genomic Unknowns and also classified by anvi'o as SCGs.
 
 <p align="center">
 <img src="images/agnostos-pan-5.png" width=30% height=30%>
 </p>
 
-Let's see what we can learn from these genes of unknown function that are SCGs using the information that AGNOSTOS provides. Let's start our rstudio and clone the project from:
+Let's see if we can learn something from these genes of unknown function, i.e., how are they distributed across the bacterial tree of life. Are they just restricted to a certain group of organisms or are they broadly distributed? Let's start our RStudio and clone the project from:
 
 ```bash
-git clone whatver.git
+git clone https://github.com/genomewalker/ebame6.git
 ```
 
 then open the `.Rproj` file and restore the environment
