@@ -85,11 +85,17 @@ Let's use the cool search features of anvi'o to highlight those anvi'o gene clus
 <img src="images/agnostos-pan-8.png" width=50% height=50%>
 </p>
 
-We found 1,387 gene clusters out of 6,412. This is something we would expect. In AGNOSTOS, we define pretty strict alignment parameters for the first step where MMseqs2 finds the connections between genes. Our main concerns are (1) to maintain the multi-domain structure in a gene cluster and (2) to avoid lumping together genes that might be unrelated but have partial matches. To achieve this, two genes will have a connection, if they have a [bidirectional coverage](https://github.com/soedinglab/MMseqs2/wiki#bidirectional-coverage) of at least 80% of their sequence. 
+We found 1,387 gene clusters out of 6,412. This is something we would expect. In AGNOSTOS, we define pretty strict alignment parameters for the first step where MMseqs2 finds the connections between genes. Our main concerns are (1) to maintain the multi-domain structure in a gene cluster and (2) to avoid lumping together genes that might be unrelated but have partial matches. To achieve this, two genes will have a connection, if they have a [bidirectional coverage](https://github.com/soedinglab/MMseqs2/wiki#bidirectional-coverage) of at least 80% of their sequence. You can have a look [here](https://dark.metagenomics.eu/cluster-validation) if you are curious about how we validate and refine our gene clusters.
 
+Let's look at this a little bit more in detail. Let's sort the gene clusters by the combined homogeneity index first. To refresh your memory about gene cluster homogeneity, an excerpt from [here](https://merenlab.org/2016/11/08/pangenomics-v2/):
 
+> A gene cluster may contain amino acid sequences from different genomes that are almost identical, which would be a highly homogeneous gene cluster. Another gene cluster may contain highly divergent amino acid sequences from different genomes, which would then be a highly non-homogeneous one, and so on.
 
+<p align="center">
+<img src="images/agnostos-pan-7.png" width=50% height=50%>
+</p>
 
+As you can see, now we see a pattern. The gene clusters with low [homogeinity](https://merenlab.org/2016/11/08/pangenomics-v2/#inferring-the-homogeneity-of-gene-clusters) tend to contain more AGNOSTOS gene clusters. 
 
 Let's do the first exploration by sorting the splits by the proportion of Knowns:
 
@@ -111,7 +117,7 @@ Explore the Do you see something weird? Let's look at it a bit closer...
 
 Here is where you can see that gene clustering is not an easy process. This tutorial, is a tiny example of gene clustering, but when scaling it up to millions or billions of genes, it gets very complicated for the computational methods to set the boundaries where to partition; sometimes, these methods will pull entirely unrelated sequences into one gene cluster. This is why it is essential to understand (or partly understand) what we want to do or the aim of our clustering.
 
-You can have a look [here](https://dark.metagenomics.eu/cluster-validation) if you are curious about how we validate and refine our gene clusters.
+
 
 
 Time to dive a bit into the **unknown**... 
