@@ -103,7 +103,7 @@ As you can see, now we see a pattern. The gene clusters with low [homogeinity](h
 
 Here is where you can see that gene clustering is not an easy process. This tutorial, is a tiny example of gene clustering, but when scaling it up to millions or billions of genes, it gets very complicated for the computational methods to set the boundaries where to partition; sometimes, these methods will pull entirely unrelated sequences into one gene cluster. This is why it is essential to understand (or partly understand) what we want to do and the aim of our clustering. In this specific case, the clustering algorithm used by anvi'o has a couple of parameters we can tune to improve the clustering results. In AGNOSTOS, we use the same clustering algorithm to group gene clusters in gene cluster communities, and we developed a [semi-automated way](https://dark.metagenomics.eu/cluster-communities) to identify the best parameters for our purposes. Always explore your data and test (if possible) different values for the parameters of your programs of choice.
 
-Let's do the first exploration by sorting the splits by the proportion of Knowns:
+Let's do the first exploration using the AGNOSTOS categories by sorting the splits by the proportion of Knowns:
 
 <p align="center">
 <img src="images/agnostos-pan-1.png" width=50% height=50%>
@@ -115,14 +115,14 @@ This will result in the following display:
 <img src="images/agnostos-pan-2.png" width=60% height=60%>
 </p>
 
-Explore the Do you see something weird? Let's look at it a bit closer...
+Do you see something weird? Let's look at it a bit closer...
 
 <p align="center">
 <img src="images/agnostos-pan-3.png" width=50% height=50%>
 </p>
 
 
-
+Besides the issue described previously, we see a mix of categories in a gene cluster. One problem AGNOSTOS have and that is very difficult 
 
 
 
