@@ -122,18 +122,15 @@ Do you see something weird? Let's look at it a bit closer...
 </p>
 
 
-Besides the issue described previously, we see a mix of categories in a gene cluster. One problem AGNOSTOS have and that is very difficult 
+Besides the issue described previously, we see a mix of categories in a gene cluster. While most of the time is due to the unspecific clustering, sometimes AGNOSTOS struggles to assign the right category to a gene cluster. This is a common problem anytime one wants to do an annotation. Although we try to not rely on any other source for annotation than PFAM, we follow a thorough [process](https://dark.metagenomics.eu/cluster-classification) to decide if a gene cluster is known or unknown and its [refinement](https://dark.metagenomics.eu/category-refinement). Although we are extremely careful, it fails sometimes. Furthermore, the fact that we are very strict on the thresholds we use, sometimes we might miss some potential annotations. 
 
-
-
-Time to dive a bit into the **unknown**... 
-
+Time to dive a bit into the **unknown**... Let's 
 
 <p align="center">
 <img src="images/agnostos-pan-6.png" width=50% height=50%>
 </p>
 
-erere
+
 
 <p align="center">
 <img src="images/agnostos-pan-5.png" width=30% height=30%>
