@@ -89,7 +89,7 @@ Do you see something weird? Let's look at it a bit closer...
 
 
 <p align="center">
-<img src="images/agnostos-pan-3.png" width=60% height=60%>
+<img src="images/agnostos-pan-3.png" width=50% height=50%>
 </p>
 
 Here is where you can see that gene clustering is not an easy process. This tutorial, is a tiny example of gene clustering, but when scaling it up to millions or billions of genes, it gets very complicated for the computational methods to set the boundaries where to partition; sometimes, these methods will pull entirely unrelated sequences into one gene cluster. This is why it is essential to understand (or partly understand) what we want to do or the aim of our clustering. For example, in AGNOSTOS, we define pretty strict alignment parameters for the first step where MMseqs2 finds the connections between genes. Our main concerns are (1) to maintain the multi-domain structure in a gene cluster and (2) avoid lumping together genes that might be unrelated but they have partial matches. To achieve this, two genes will have a connection if they have a [bidirectional coverage](https://github.com/soedinglab/MMseqs2/wiki#bidirectional-coverage) of at least 80% of their sequence. 
