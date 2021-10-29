@@ -1,5 +1,3 @@
-Welcome to the ebame6 wiki!
-
 This tutorial will use the new additions to anvi'o that let us import data from AGNOSTOS. First, we will follow the tutorial [here](https://merenlab.org/2021/05/28/agnostos/), and then we will continue with the bit of exploration in the R project found [here](https://github.com/genomewalker/ebame6). 
 
 Then we will continue by using the results from the pangenomic workflow using the data from the [Infant Gut](https://merenlab.org/tutorials/infant-gut/). We will learn how to integrate the AGNOSTOS results into a pangenomic DB, and explore the differences between the gene clusters produced by anvi'o and AGNOSTOS. Both methods use different approaches to cluster and validate gene clusters. And finally, we will select all the SCGs that belong to the category **Genomic Unknowns** and we will try to discover which of those gene clusters have a broad or narrow distribution across the bacterial tree of life. The main point of the hands-on is to have a primer of what we can do with these genes of unknown function that usually end up discarded in our analyses.
