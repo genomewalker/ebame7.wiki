@@ -134,12 +134,12 @@ We will focus on the group of gene clusters that are part of the Genomic Unknown
 <img src="images/agnostos-pan-5.png" width=30% height=30%>
 </p>
 
-Let's see if we can learn something from these genes of unknown function, i.e., how are they distributed across the bacterial tree of life. Are they just restricted to a certain group of organisms or are they broadly distributed? Let's start our RStudio and clone the project from:
+Let's see if we can learn something from these genes of unknown function, i.e., how are they distributed across the bacterial tree of life. Are they just restricted to a certain group of organisms or are they broadly distributed? We will use R for the last part of the tutorial and some of the data we generated for [Vanni et al.](https://www.biorxiv.org/content/10.1101/2020.06.30.180448v5). Let's start cloning the project from:
 
 ```bash
 git clone https://github.com/genomewalker/ebame6.git
 ```
 
-then open the `.Rproj` file and restore the environment
+If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame6/blob/main/scripts/ebame6-tutorial.R) Follow the instructions in the [README](https://github.com/genomewalker/ebame6/) to restore the environment and start exploring the Unknown
 
-> This has been tested with Rstudio version 3.3.0.
+> This has been tested with Rstudio version 4.1.1.
