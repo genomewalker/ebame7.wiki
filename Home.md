@@ -73,13 +73,13 @@ anvi-display-pan -g Enterococcus-GENOMES.db \
 --title "Enterococccus Pan"
 ```
 
-We have two layers (`AGNOSTOS number of clusters` and `Agnostos categories`) with the results from AGNOSTOS. The first one contains the number of gene clusters from AGNOSTOS contained in a gene cluster from anvi'o (now it sounds kind of confusing); and the second layer contains the proportions of AGNOSTOS gene cluster categories in a gene cluster from AGNOSTOS (what... a gene cluster can have multiple categories... yes _C'est la vie_). Let's do a first exploration by sorting the splits by the proportion of Knowns:
+We have two layers (`AGNOSTOS number of clusters` and `Agnostos categories`) with the results from AGNOSTOS. The first one contains the number of gene clusters from AGNOSTOS contained in a gene cluster from anvi'o (now it sounds kind of confusing), and the second layer contains the proportions of AGNOSTOS gene cluster categories in a gene cluster from AGNOSTOS (what... a gene cluster can have multiple categories... yes _C'est la vie_, we will come back to this later). Let's do the first exploration by sorting the splits by the proportion of Knowns:
 
 <p align="center">
 <img src="images/agnostos-pan-1.png" width=50% height=50%>
 </p>
 
-This will results in the following display:
+This will result in the following display:
 
 <p align="center">
 <img src="images/agnostos-pan-2.png" width=60% height=60%>
@@ -92,7 +92,8 @@ Do you see something weird? Let's look at it a bit closer...
 <img src="images/agnostos-pan-3.png" width=60% height=60%>
 </p>
 
-Here is where you can see that gene clustering is not an easy process. This is a tiny example, but when scaling it up to millions or billions of proteins it gets very complicated to set the boundaries where to partition. 
+Here is where you can see that gene clustering is not an easy process. This is a tiny example of gene clustering, but when scaling it up to millions or billions of proteins it gets very complicated for the computational methods to set the boundaries where to partition, sometimes these methods will pull quite unrelated sequences into one gene cluster. This is why is very important to understand (or partly understand) what we want to do, or what which is the aim of our clustering. For example, in AGNOSTOS, we define pretty strict alignment parameters for the first step where MMseqs2 finds the connections between genes, our main concerns are (1) to mantain the multi-domain structure in a gene cluster, and (2) avoid lumping together genes that might be unrelated but they have partial matches. To achieve this, two genes will have a connection if they have a [bidirectional coverage](https://github.com/soedinglab/MMseqs2/wiki#bidirectional-coverage) of at least 80% of their sequence. 
+As you can see when see, the [homogeinitty](https://merenlab.org/2016/11/08/pangenomics-v2/#inferring-the-homogeneity-of-gene-clusters) of these gene clusters is quite low, and it has a mixture of known and unknown categories.
 
 
 <p align="center">
