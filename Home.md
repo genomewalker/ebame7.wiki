@@ -140,6 +140,8 @@ Let's see if we can learn something from these genes of unknown function, i.e., 
 git clone https://github.com/genomewalker/ebame6.git
 ```
 
-If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame6/blob/main/scripts/ebame6-tutorial.R) Follow the instructions in the [README](https://github.com/genomewalker/ebame6/) to restore the environment and start exploring the Unknown
+If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame6/blob/main/scripts/ebame6-tutorial.R).
+
+Follow the instructions in the [README](https://github.com/genomewalker/ebame6/) to restore the environment and start exploring the Unknown
 
 > This has been tested with Rstudio version 4.1.1.
