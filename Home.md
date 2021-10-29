@@ -1,14 +1,14 @@
 Welcome to the ebame6 wiki!
 
-This tutorial will use the new additions to anvi'o that let us import data from AGNOSTOS. First, we will follow the tutorial [here](https://merenlab.org/2021/05/28/agnostos/), and then we will continue with the bit of exploration in the R project found [here](). 
+This tutorial will use the new additions to anvi'o that let us import data from AGNOSTOS. First, we will follow the tutorial [here](https://merenlab.org/2021/05/28/agnostos/), and then we will continue with the bit of exploration in the R project found [here](https://github.com/genomewalker/ebame6). 
 
-Then we will continue by using the pangenomics workflow, learn how to integrate the AGNOSTOS results into a pangenomic DB, and explore the differences between the gene clusters produced by anvi'o and AGNOSTOS. Both methods use different approaches to cluster and validate gene clusters. Finally, we will select all the SCGs that belong to the category Genomic Unknowns and explore them using the data we have in AGNOSTOS. We aim to solve questions like, where are they found, are they found across the tree of life? The point of this hands-on is to show that we can exploit those genes of unknown function in very different ways.
+Then we will continue by using the results from the pangenomic workflow using the data from the [Infant Gut](https://merenlab.org/tutorials/infant-gut/). We will learn how to integrate the AGNOSTOS results into a pangenomic DB, and explore the differences between the gene clusters produced by anvi'o and AGNOSTOS. Both methods use different approaches to cluster and validate gene clusters. And finally, we will select all the SCGs that belong to the category **Genomic Unknowns** and we will try to discover which of those gene clusters have a broad or narrow distribution across the bacterial tree of life. The main point of the hands-on is to have a primer of what we can do with these genes of unknown function that usually end up discarded in our analyses.
 
-## Part1: Importing AGNOSTOS into anvi'o
+## 1: Importing AGNOSTOS into anvi'o
 
 For this part, please visit the [tutorial](https://merenlab.org/2021/05/28/agnostos/) to learn how to import AGNOSTOS data into anvi'o.
 
-## Part2: Pangenomics workflow
+## 2: Pangenomics workflow
 
 We will download the necessary data and use the pangenomics workflow to cluster the genes. Then we will explore the results of AGNOSTOS in pangenomic context.
 
@@ -73,7 +73,13 @@ anvi-display-pan -g Enterococcus-GENOMES.db \
 --title "Enterococccus Pan"
 ```
 
-We have two layers (`AGNOSTOS number of clusters` and `Agnostos categories`) with the results from AGNOSTOS. The first one contains the number of gene clusters from AGNOSTOS contained in a gene cluster from anvi'o (now it sounds confusing). The second layer includes the proportions of AGNOSTOS gene cluster categories in a gene cluster from AGNOSTOS (what... a gene cluster can have multiple categories... yes _C'est la vie_, we will come back to this later). Let's do the first exploration by sorting the splits by the proportion of Knowns:
+We have two layers (`AGNOSTOS number of clusters` and `Agnostos categories`) with the results from AGNOSTOS. The first one contains the number of gene clusters from AGNOSTOS contained in a gene cluster from anvi'o (now it sounds confusing). The second layer includes the proportions of AGNOSTOS gene cluster categories in a gene cluster from AGNOSTOS (what... a gene cluster can have multiple categories... yes _C'est la vie_, we will come back to this later). 
+
+<p align="center">
+<img src="images/agnostos-pan-8.png" width=60% height=60%>
+</p>
+
+Let's do the first exploration by sorting the splits by the proportion of Knowns:
 
 <p align="center">
 <img src="images/agnostos-pan-1.png" width=50% height=50%>
@@ -85,8 +91,7 @@ This will result in the following display:
 <img src="images/agnostos-pan-2.png" width=60% height=60%>
 </p>
 
-Do you see something weird? Let's look at it a bit closer...
-
+Explore the Do you see something weird? Let's look at it a bit closer...
 
 <p align="center">
 <img src="images/agnostos-pan-3.png" width=50% height=50%>
@@ -94,8 +99,11 @@ Do you see something weird? Let's look at it a bit closer...
 
 Here is where you can see that gene clustering is not an easy process. This tutorial, is a tiny example of gene clustering, but when scaling it up to millions or billions of genes, it gets very complicated for the computational methods to set the boundaries where to partition; sometimes, these methods will pull entirely unrelated sequences into one gene cluster. This is why it is essential to understand (or partly understand) what we want to do or the aim of our clustering.
 
-For example, in AGNOSTOS, we define pretty strict alignment parameters for the first step where MMseqs2 finds the connections between genes. Our main concerns are (1) to maintain the multi-domain structure in a gene cluster and (2) avoid lumping together genes that might be unrelated but they have partial matches. To achieve this, two genes will have a connection if they have a [bidirectional coverage](https://github.com/soedinglab/MMseqs2/wiki#bidirectional-coverage) of at least 80% of their sequence. 
-As you can see, the [homogeinity](https://merenlab.org/2016/11/08/pangenomics-v2/#inferring-the-homogeneity-of-gene-clusters) of these gene clusters is relatively low, and it has a mixture of known and unknown categories.
+For example, in AGNOSTOS, we define pretty strict alignment parameters for the first step where MMseqs2 finds the connections between genes. Our main concerns are (1) to maintain the multi-domain structure in a gene cluster and (2) to avoid lumping together genes that might be unrelated but have partial matches. To achieve this, two genes will have a connection, if they have a [bidirectional coverage](https://github.com/soedinglab/MMseqs2/wiki#bidirectional-coverage) of at least 80% of their sequence. 
+As you can see, the [homogeinity](https://merenlab.org/2016/11/08/pangenomics-v2/#inferring-the-homogeneity-of-gene-clusters) of these gene clusters is relatively low, and it has a mixture of known and unknown categories. You can have a look [here](https://dark.metagenomics.eu/cluster-validation) if you are curious about how we validate and refine our gene clusters.
+
+
+Time to dive a bit into the **unknown**... 
 
 
 <p align="center">
