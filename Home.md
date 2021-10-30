@@ -20,6 +20,7 @@ and uncompress it.
 
 ```bash
 tar -xvf ebame6-tutorial.tar.gz
+cd ebame6-tutorial
 ```
 
 here you will already find an anvi'o PAN genome database with the genes clustered to save time. This is are the same steps as the tutorial from the [IGD](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
