@@ -52,7 +52,7 @@ anvi-summarize -g Enterococcus-GENOMES.db \
 Once we are in the correct folder, we can import the AGNOSTOS data and the state to have a beautiful display described in the [Infant Gut tutorial](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
 
 ```bash
-anvi-import-misc-data IGD_agnostos gene_cluster_additional_data.tsv \
+anvi-import-misc-data IGD_agnostos/gene_cluster_additional_data.tsv \
 -p PAN/Enterococcus-PAN.db \
 --target-data-table items \
 --just-do-it
