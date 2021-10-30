@@ -59,7 +59,7 @@ anvi-import-misc-data IGD_agnostos/gene_cluster_additional_data.tsv \
 ```
 
 ```bash
-anvi-import-state -p PAN/Enterococcus-PAN.db \ 
+anvi-import-state -p PAN/Enterococcus-PAN.db \
 --state additional-files/state-files/state-pan.json \
 --name default
 ```
