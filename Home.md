@@ -4,7 +4,7 @@ Then we will continue by using the results from the pangenomic workflow using th
 
 ## Importing AGNOSTOS into anvi'o
 
-For this part, please visit the [tutorial](https://merenlab.org/2021/05/28/agnostos/) to learn how to import AGNOSTOS data into anvi'o.
+For this part, please visit the [tutorial](https://merenlab.org/2021/05/28/agnostos/#import-agnostos-into-an-anvio) to learn how to import AGNOSTOS data into anvi'o. 
 
 ## Pangenomics workflow
 
@@ -45,22 +45,22 @@ anvi-summarize -g Enterococcus-GENOMES.db \
 -o SUMMARY-Enterococcus
 ```
 
-```
-anvi-import-misc-data IGD_agnostos/gene_cluster_additional_data.tsv \
+</details>
+
+
+Once we are in the correct folder, we can import the AGNOSTOS data and the state to have a beautiful display described in the [Infant Gut tutorial](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
+
+```bash
+anvi-import-misc-data IGD_agnostos gene_cluster_additional_data.tsv \
 -p PAN/Enterococcus-PAN.db \
 --target-data-table items \
 --just-do-it
 ```
-</details>
 
-
-Once we are in the correct folder, we can import the state to have a beautiful display described in the [Infant Gut tutorial](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
-
-```
-anvi-import-state -p PAN/Enterococcus-PAN.db \
-                  --state additional-files/state-files/state-pan.json \
-                  --name default
-
+```bash
+anvi-import-state -p PAN/Enterococcus-PAN.db \ 
+--state additional-files/state-files/state-pan.json \
+--name default
 ```
 
 Once we have the state imported, it is time to visualize the pan DB.
@@ -142,6 +142,4 @@ git clone https://github.com/genomewalker/ebame6.git
 
 If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame6/blob/main/scripts/ebame6-tutorial.R).
 
-Follow the instructions in the [README](https://github.com/genomewalker/ebame6/) to restore the environment and start exploring the Unknown
-
-> This has been tested with Rstudio version 4.1.1.
+Follow the instructions in the [README](https://github.com/genomewalker/ebame6/) to start exploring the Unknown.
