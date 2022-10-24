@@ -13,14 +13,14 @@ We will download the necessary data and use the pangenomics workflow to cluster 
 Get your anvi'o 7.1 ready and let's download the data.
 
 ```bash
-wget http://files.metagenomics.eu/ebame6-tutorial.tar.gz
+wget http://files.metagenomics.eu/ebame7-unknowns-tutorial.tar.gz
 ```
 
 and uncompress it.
 
 ```bash
-tar -xvf ebame6-tutorial.tar.gz
-cd ebame6-tutorial
+tar -xvf ebame7-unknowns-tutorial.tar.gz
+cd ebame7-unknowns-tutorial
 ```
 
 here you will already find an anvi'o PAN genome database with the genes clustered to save time. This is are the same steps as the tutorial from the [IGD](https://merenlab.org/tutorials/infant-gut/#chapter-iv-pangenomics).
@@ -138,9 +138,9 @@ We will focus on the group of gene clusters that are part of the Genomic Unknown
 Let's see if we can learn something from these genes of unknown function, i.e., how are they distributed across the bacterial tree of life. Are they just restricted to a certain group of organisms or are they broadly distributed? We will use R for the last part of the tutorial and some of the data we generated for [Vanni et al.](https://www.biorxiv.org/content/10.1101/2020.06.30.180448v5). Let's start cloning the project from:
 
 ```bash
-git clone https://github.com/genomewalker/ebame6.git
+git clone https://github.com/genomewalker/ebame7.git
 ```
 
-If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame6/blob/main/scripts/ebame6-tutorial.R).
+If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame7/blob/main/scripts/ebame7-tutorial.R).
 
-Follow the instructions in the [README](https://github.com/genomewalker/ebame6/) to start exploring the Unknown.
+Follow the instructions in the [README](https://github.com/genomewalker/ebame7/) to start exploring the Unknown.
