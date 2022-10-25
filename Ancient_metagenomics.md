@@ -1,3 +1,5 @@
+# A basic primer on ancient metagenomics
+
 In this tutorial, you will have a taste of how to analyze ancient metagenomes by exploring the data from [Early Divergent Strains of Yersinia pestis in Eurasia 5,000 Years Ago](https://www.cell.com/fulltext/S0092-8674(15)01322-7). In this study, the authors analyzed human remains dating from 2,800 to 5,000 years ago and by identifying *Yersinia pestis* showed that the plague infection was endemic in the human populations of Eurasia at least 3,000 years before any historical recordings of pandemics. From their summary:
 
 
@@ -12,8 +14,21 @@ We will reproduce some of the main analyses using the new tools we have been dev
 
 > Note: We will skip some of the steps as they are quite computationally expensive.
 
-First we will get the data from:
+
+First we will create a conda environment with all necessary tools:
+
+```bash
+mamba create
+```
+
+First we will get the fastq containin pre-processed reads. Those reads had been QC'ed, merged, extended and de-replicated.
+
+> Note: Skip this step as it will take a while to download and process
 
 ```bash
 wget http://files.metagenomics.eu/ebame7-tutorial.tar.gz
 ```
+
+| file       | format | type | num_seqs | sum_len | min_len | avg_len | max_len |
+| :--------- | :----- | :--- | :------- | :------ | :------ | :------ | :------ |
+| /dev/fd/63 | FASTQ  | DNA  | 4        | 144     | 33      | 36.0    | 40      |
