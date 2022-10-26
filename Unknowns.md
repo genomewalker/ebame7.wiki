@@ -13,13 +13,13 @@ We will download the necessary data and use the pangenomics workflow to cluster 
 Get your anvi'o 7.1 ready and let's download the data.
 
 ```bash
-wget http://files.metagenomics.eu/ebame7-unknowns-tutorial.tar.gz
+wget http://files.metagenomics.eu/ebame7/ebame7-unknowns-tutorial.tar.gz
 ```
 
 and uncompress it.
 
 ```bash
-tar -xvf ebame7-unknowns-tutorial.tar.gz
+tar xvfz ebame7-unknowns-tutorial.tar.gz
 cd ebame7-unknowns-tutorial
 ```
 
@@ -141,6 +141,6 @@ Let's see if we can learn something from these genes of unknown function, i.e., 
 git clone https://github.com/genomewalker/ebame7.git
 ```
 
-If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame7/blob/main/scripts/ebame7-tutorial.R).
+If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame7/blob/main/ebame7-unknowns-tutorial/scripts/ebame7-tutorial.R).
 
-Follow the instructions in the [README](https://github.com/genomewalker/ebame7/) to start exploring the Unknown.
+Follow the instructions in the [README](https://github.com/genomewalker/ebame7/tree/main/ebame7-unknowns-tutorial) to start exploring the Unknown.
