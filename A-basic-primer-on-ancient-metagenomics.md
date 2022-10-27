@@ -1,3 +1,4 @@
+# Friday
 ## Introduction
 In this tutorial, you will have a taste of how to analyze ancient metagenomes by exploring the data from [Early Divergent Strains of Yersinia pestis in Eurasia 5,000 Years Ago](https://www.cell.com/fulltext/S0092-8674(15)01322-7). In this study, the authors analyzed human remains dating from 2,800 to 5,000 years ago and by identifying *Yersinia pestis* showed that the plague infection was endemic in the human populations of Eurasia at least 3,000 years before any historical recordings of pandemics. From their summary:
 
@@ -72,7 +73,7 @@ wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1-
 </details>
 
 
-# Mapping reads to a database of reference genomes
+## Mapping reads to a database of reference genomes
 
 Most of the times, in ancient metagenomics we deal with datasets with a large number of reads. For example, the original dataset after from the paper after QC has ~1 billion reads. 
 
@@ -231,7 +232,7 @@ zcat RISE505_MA873_L1-cherry.dedup_stats-filtered.tsv.gz \
 
 To which organisms 
 
-# Assessing damage
+## Assessing damage
 
 No that we have our set of refined references, is time to authenticate them, this means to look for [damage](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3685887/) patterns. We recently developed a new method that can estimate damage over thousands of taxa (LCA mode), references (local mode) or provide a global estimate (global mode).
 
@@ -261,42 +262,164 @@ And compute the results:
 metaDMG compute RISE505_MA873_L1-cherry-config.lca.weight-1.yaml
 ```
 
-
-
+Let's launch the interactive dashboard and have a look at the results:
 ```bash
 sudo /var/lib/miniconda3/envs/ebame7-aDNA-tutorial/bin/metaDMG dashboard -p 443 \
   --results RISE505_MA873_L1-cherry.tp-mdmg.lca.weight-1/results/
 ```
 
+> On your browser use the VM IP address and the 443 port: xxx.xxx.xxx.xxx:443
+
+
+Do we have any taxa with damage?
+
+Now we will estimate damage at reference level with the local mode:
 
 ```
 metaDMG config --config-file RISE505_MA873_L1-cherry-config.local.weight-1.yaml \
   --metaDMG-cpp /ifb/bin/metaDMG-cpp \
   --parallel-samples 1 \
   --cores-per-sample 8 \
-  --output-dir RISE505_MA873_L1-cherry.tp-mdmg.local \
+  --output-dir RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1 \
   --max-position 35 \
   --min-similarity-score 0.95 \
   --damage-mode local \
   --bayesian RISE505_MA873_L1-cherry.dedup.filtered.bam
 ```
 
-```bash
-metaDMG convert --add-fit-predictions \
-  --output RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1.csv.gz \
-  --results RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1/results
-```
-
-
-
-
+Let's compute:
 ```bash 
 metaDMG compute RISE505_MA873_L1-cherry-config.local.yaml
 ```
 
+And we will export the results to a CSV:
+
 ```bash
 metaDMG convert --add-fit-predictions \
   --output RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1.csv.gz \
   --results RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1/results
 ```
 
+
+And finally we will use this CSV to extract the reads that belong to the genus *Yersinia* and *Homo*:
+
+```
+dReads -m RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1.csv.gz \
+  -t 4 -M 1G \
+  -b RISE505_MA873_L1-cherry.dedup.filtered.bam \
+  -f '{ "damage": 0.1, "significance": 2 }' \
+  --prefix RISE505_MA873_L1-cherry \
+  --taxonomy-file vanilla-organelles-virus/pkg/misc/gtdb-r202-organelles-viruses.tax.tsv \
+  --rank '{"genus": ["Yersinia", "Homo"]}'
+```
+
+# Saturday
+## Introduction
+
+In this tutorial we will analyse ancient plague DNA.
+
+## Set up
+
+We will map our putative ancient plague sequencing reads against the reference genomes of three different species of Yersinia
+
+- *Yersinia pestis*, the causative agent of plague (`GCF000009065.1`)
+- *Yersinia pseudotuberculosis*, the closest relative species of *Y pestis* and a rare, usually mild food-borne pathogen (`GCF_000834295.1`)
+- *Yersinia intermedia*, a more distantly related species commonly found in the environment (`GCF_009730055.1`)
+
+Download the reference genomes
+
+```bash
+mkdir data
+cd data
+wget http://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/065/GCF_000009065.1_ASM906v1/GCF_000009065.1_ASM906v1_genomic.fna.gz
+wget http://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/834/295/GCF_000834295.1_ASM83429v1/GCF_000834295.1_ASM83429v1_genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/730/055/GCF_009730055.1_ASM973005v1/GCF_009730055.1_ASM973005v1_genomic.fna.gz
+wget wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505.fq.gz
+gunzip *gz
+```
+
+We will use `bowtie2` to map our sequencing reads to these reference genomes. To do so we first need to build an index for each reference
+
+```bash
+bowtie2-build GCF_000009065.1_ASM906v1_genomic.fna GCF_000009065.1_ASM906v1
+bowtie2-build GCF_000834295.1_ASM83429v1_genomic.fna GCF_000834295.1_ASM83429v1
+bowtie2-build GCF_009730055.1_ASM973005v1_genomic.fna GCF_009730055.1_ASM973005v1
+cd ..
+```
+
+## Read mapping
+
+We're now ready to map our reads. The following command will map reads using `bowtie2` in `end-to-end` mode, and stream the output into `samtools` to convert into a sorted BAM file.
+
+```bash
+bowtie2 -x data/GCF_000009065.1_ASM906v1 -p 4 --end-to-end -U data/RISE505.fq.gz | samtools view -bh | samtools sort - > results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.bam
+```
+
+We can get a quick summary on the resulting coverage using
+
+```bash
+samtools coverage results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.bam | column -t
+```
+
+Importantly, the coverage on this output will be overestimated, as we expect some proportion of the mapped reads to be PCR duplicates originating from the same DNA molecule. For downstream analyses, we first have to flag or remove those duplicate reads, e.g. using
+
+```bash
+samtools rmdup -s results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.bam  results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam
+```
+
+We can see from the output that ~ 12% of reads were duplicates and removed from the file, resulting in a slightly reduced coverage
+
+```bash
+samtools coverage results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam | column -t
+```
+
+We can also examine the coverage across the reference genome using
+a simple graphical view
+
+```bash
+samtools coverage -m results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam
+```
+
+Let's map the reads to the other two reference genomes, combining converting, sorting and duplicate removal into a single command
+
+```bash
+bowtie2 -x data/GCF_000834295.1_ASM83429v1 -p 4 --end-to-end -U data/RISE505.fq.gz | samtools view -bh | samtools sort - | samtools rmdup -s - results/RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam
+bowtie2 -x data/GCF_009730055.1_ASM973005v1 -p 4 --end-to-end -U data/RISE505.fq.gz | samtools view -bh | samtools sort - | samtools rmdup -s - results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam
+```
+
+## Damage estimates
+
+To authenticate our data we need to examine whether the mapped reads show fragment lengths and post-mortem damage patterns typical of ancient DNA. We use `mapDamage2` to compute and visualise those patterns
+
+```bash
+ mapDamage -i results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam -r data/GCF_000009065.1_ASM906v1_genomic.fna --no-stats --merge-libraries -d results/RISE505.GCF_000009065.1_ASM906v1
+ mapDamage -i results/RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam -r data/GCF_000834295.1_ASM83429v1_genomic.fna --no-stats --merge-libraries -d results/RISE505.GCF_000834295.1_ASM83429v1
+ mapDamage -i results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam -r data/GCF_009730055.1_ASM973005v1_genomic.fna --no-stats --merge-libraries -d results/RISE505.GCF_009730055.1_ASM973005v1
+```
+
+## Detailed coverage statistics
+
+The `BEDTools` suite is a very useful toolkit for obtaining more detailed coverage statistics that can be used in downstream analyses. First, we will use the `genomecov` tool to compute histograms for the number of bases covered at a certain coverage for all contigs in the assembly, as well as genome-wide. We will apply a mapping quality filter (MQ >= 20) to restrict our analyses to reads mapped with high confidence
+
+```bash
+samtools view -q20 -bh results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam | bedtools genomecov -ibam stdin > results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.genomecov.tsv
+samtools view -q20 -bh results/RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam | bedtools genomecov -ibam stdin > results/RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.genomecov.tsv
+samtools view -q20 -bh results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam | bedtools genomecov -ibam stdin > results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.genomecov.tsv
+```
+
+We can  stratify these statistics further by genomic features (such as genes) provided in a `gff` file. Let's download the genomic annotations for the *Yersinia pestis* CO92 reference genome in `gff` format
+
+```bash
+cd data
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/065/GCF_000009065.1_ASM906v1/GCF_000009065.1_ASM906v1_genomic.gff.gz
+gunzip GCF_000009065.1_ASM906v1_genomic.gff.gz
+cd ..
+```
+
+We compute coverage histograms for all features in the `gff` file using
+
+```bash
+samtools view -q20 -bh results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam | bedtools coverage -a data/GCF_000009065.1_ASM906v1_genomic.gff -b stdin -hist > results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.genes.coverage.tsv
+```
+
+Now we have all primary results in place for further analysis and visualisation using R
