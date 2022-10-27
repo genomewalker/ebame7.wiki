@@ -42,10 +42,15 @@ conda activate ebame7-aDNA-tutorial
 And get some basic data:
 
 ```bash
-wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/vanilla-organelles-virus/pkg/misc/gtdb-r202-organelles-viruses.len.map
-wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/vanilla-organelles-virus/pkg/misc/gtdb-r202-organelles-viruses.tax.tsv
+wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/vanilla-organelles-virus.tar.gz
 wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1.tp-mdmg.local.weight-1.csv.gz
 ```
+
+```bash
+tar xvfz vanilla-organelles-virus.tar.gz
+```
+
+
 <br/>
 <details>
   <summary>Expand to see all files used</summary>
@@ -230,22 +235,68 @@ To which organisms
 
 No that we have our set of refined references, is time to authenticate them, this means to look for [damage](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3685887/) patterns. We recently developed a new method that can estimate damage over thousands of taxa (LCA mode), references (local mode) or provide a global estimate (global mode).
 
-First we will create the needed config files:
-```
-metaDMG config --config-file RISE505_MA873_L1-cherry-config.weight-local.yaml \
-  --custom-database 
+We will use the LCA mode to have an overview of the potential taxa that might show damage in the sample. First, we need to create the config file:
+
+```bash
+metaDMG config --config-file RISE505_MA873_L1-cherry-config.lca.weight-1.yaml \
+  --custom-database \
   --names vanilla-organelles-virus/pkg/taxonomy/names.dmp \
   --nodes vanilla-organelles-virus/pkg/taxonomy/nodes.dmp \
   --acc2tax vanilla-organelles-virus/pkg/taxonomy/acc2taxid.map.gz \
+  --metaDMG-cpp /ifb/bin/metaDMG-cpp \
   --parallel-samples 1 \
-  --cores-per-sample 16 \
-  --output-dir RISE505_MA873_L1-cherry.tp-mdmg.local \
+  --cores-per-sample 8 \
+  --output-dir RISE505_MA873_L1-cherry.tp-mdmg.lca.weight-1 \
   --max-position 35 \
   --lca-rank '' ' ' \
+  --min-similarity-score 0.95 \
+  --damage-mode lca \
+  --weight-type 1 \
+  --bayesian RISE505_MA873_L1-cherry.dedup.filtered.bam
+```
+
+And compute the results:
+
+```bash
+metaDMG compute RISE505_MA873_L1-cherry-config.lca.weight-1.yaml
+```
+
+
+
+```bash
+sudo /var/lib/miniconda3/envs/ebame7-aDNA-tutorial/bin/metaDMG dashboard -p 443 \
+  --results RISE505_MA873_L1-cherry.tp-mdmg.lca.weight-1/results/
+```
+
+
+```
+metaDMG config --config-file RISE505_MA873_L1-cherry-config.local.weight-1.yaml \
+  --metaDMG-cpp /ifb/bin/metaDMG-cpp \
+  --parallel-samples 1 \
+  --cores-per-sample 8 \
+  --output-dir RISE505_MA873_L1-cherry.tp-mdmg.local \
+  --max-position 35 \
   --min-similarity-score 0.95 \
   --damage-mode local \
   --bayesian RISE505_MA873_L1-cherry.dedup.filtered.bam
 ```
 
+```bash
+metaDMG convert --add-fit-predictions \
+  --output RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1.csv.gz \
+  --results RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1/results
+```
 
+
+
+
+```bash 
+metaDMG compute RISE505_MA873_L1-cherry-config.local.yaml
+```
+
+```bash
+metaDMG convert --add-fit-predictions \
+  --output RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1.csv.gz \
+  --results RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1/results
+```
 
