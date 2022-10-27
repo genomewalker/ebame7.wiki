@@ -219,8 +219,6 @@ zcat RISE505_MA873_L1.dedup_stats.tsv.gz | tabview -
 ```
 
 
-
-
 The ones that are interesting to look at are:
 
 ```bash
@@ -311,6 +309,16 @@ dReads -m RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1.csv.gz \
   --prefix RISE505_MA873_L1-cherry \
   --taxonomy-file vanilla-organelles-virus/pkg/misc/gtdb-r202-organelles-viruses.tax.tsv \
   --rank '{"genus": ["Yersinia", "Homo"]}'
+```
+
+```
+INFO ::: 2022-10-27 21:50:26 ::: Loading metaDMG results...
+INFO ::: 2022-10-27 21:50:26 ::: Loading taxonomy data...
+INFO ::: 2022-10-27 21:50:37 ::: Loading BAM file...
+INFO ::: 2022-10-27 21:50:37 ::: BAM file is not sorted by coordinates, sorting it...
+INFO ::: 2022-10-27 21:50:43 ::: Processing reads...
+INFO ::: 2022-10-27 21:51:08 ::: Saving reads...
+INFO ::: 2022-10-27 21:52:13 ::: Done!
 ```
 
 # Saturday
