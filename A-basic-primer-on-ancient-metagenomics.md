@@ -1,5 +1,5 @@
-# Friday
-## Introduction
+## Friday
+### Introduction
 In this tutorial, you will have a taste of how to analyze ancient metagenomes by exploring the data from [Early Divergent Strains of Yersinia pestis in Eurasia 5,000 Years Ago](https://www.cell.com/fulltext/S0092-8674(15)01322-7). In this study, the authors analyzed human remains dating from 2,800 to 5,000 years ago and by identifying *Yersinia pestis* showed that the plague infection was endemic in the human populations of Eurasia at least 3,000 years before any historical recordings of pandemics. From their summary:
 
 
@@ -14,7 +14,7 @@ We will reproduce some of the main analyses using the new tools we have been dev
 
 > Note: We will skip some of the steps as they are quite computationally expensive.
 
-## Preparing the stage
+### Preparing the stage
 First let's create a folder where to work on your favorite location:
 
 ```bash
@@ -73,7 +73,7 @@ wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1-
 </details>
 
 
-## Mapping reads to a database of reference genomes
+### Mapping reads to a database of reference genomes
 
 Most of the times, in ancient metagenomics we deal with datasets with a large number of reads. For example, the original dataset after from the paper after QC has ~1 billion reads. 
 
@@ -230,7 +230,7 @@ zcat RISE505_MA873_L1-cherry.dedup_stats-filtered.tsv.gz \
 
 To which organisms 
 
-## Assessing damage
+### Assessing damage
 
 No that we have our set of refined references, is time to authenticate them, this means to look for [damage](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3685887/) patterns. We recently developed a new method that can estimate damage over thousands of taxa (LCA mode), references (local mode) or provide a global estimate (global mode).
 
@@ -321,12 +321,12 @@ INFO ::: 2022-10-27 21:51:08 ::: Saving reads...
 INFO ::: 2022-10-27 21:52:13 ::: Done!
 ```
 
-# Saturday
-## Introduction
+## Saturday
+### Introduction
 
 In this tutorial we will analyse ancient plague DNA.
 
-## Set up
+### Set up
 
 We will map our putative ancient plague sequencing reads against the reference genomes of three different species of Yersinia
 
@@ -355,7 +355,7 @@ bowtie2-build GCF_009730055.1_ASM973005v1_genomic.fna GCF_009730055.1_ASM973005v
 cd ..
 ```
 
-## Read mapping
+### Read mapping
 
 We're now ready to map our reads. The following command will map reads using `bowtie2` in `end-to-end` mode, and stream the output into `samtools` to convert into a sorted BAM file.
 
@@ -395,7 +395,7 @@ bowtie2 -x data/GCF_000834295.1_ASM83429v1 -p 4 --end-to-end -U data/RISE505.fq.
 bowtie2 -x data/GCF_009730055.1_ASM973005v1 -p 4 --end-to-end -U data/RISE505.fq.gz | samtools view -bh | samtools sort - | samtools rmdup -s - results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam
 ```
 
-## Damage estimates
+### Damage estimates
 
 To authenticate our data we need to examine whether the mapped reads show fragment lengths and post-mortem damage patterns typical of ancient DNA. We use `mapDamage2` to compute and visualise those patterns
 
@@ -405,7 +405,7 @@ To authenticate our data we need to examine whether the mapped reads show fragme
  mapDamage -i results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam -r data/GCF_009730055.1_ASM973005v1_genomic.fna --no-stats --merge-libraries -d results/RISE505.GCF_009730055.1_ASM973005v1
 ```
 
-## Detailed coverage statistics
+### Detailed coverage statistics
 
 The `BEDTools` suite is a very useful toolkit for obtaining more detailed coverage statistics that can be used in downstream analyses. First, we will use the `genomecov` tool to compute histograms for the number of bases covered at a certain coverage for all contigs in the assembly, as well as genome-wide. We will apply a mapping quality filter (MQ >= 20) to restrict our analyses to reads mapped with high confidence
 
