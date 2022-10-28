@@ -18,11 +18,16 @@ We will reproduce some of the main analyses using the new tools we have been dev
 First let's create a folder where to work on your favorite location in the VM:
 
 ```bash
-mkdir ebame7-adna
-cd ebame7-adna
+mkdir -p ~/ebame7-adna/friday
+cd ~/ebame7-adna/friday
 ```
 
 And then we will download the following file in the VM:
+
+```bash
+mamba env create -f https://raw.githubusercontent.com/genomewalker/ebame7/main/ebame7-aDNA-tutorial/environment.yaml
+conda activate ebame7-aDNA-tutorial
+```
 
 ```bash
 wget https://raw.githubusercontent.com/genomewalker/ebame7/main/ebame7-aDNA-tutorial/install.sh
@@ -31,7 +36,7 @@ wget https://raw.githubusercontent.com/genomewalker/ebame7/main/ebame7-aDNA-tuto
 and run:
 
 ```bash
-sudo bash install.sh
+bash install.sh
 ```
 
 This we will create a conda environment with all necessary tools and compile metaDMG-cpp. Once is done, let's activate the environment with:
@@ -235,7 +240,7 @@ The ones that are interesting to look at are:
 
 ```bash
 zcat RISE505_MA873_L1-cherry.dedup_stats-filtered.tsv.gz \
-  | csvtk cut -t -T -f "reference,n_reads,coverage_mean,breadth,breadth_exp_ratio,norm_entropy,norm_gini,cov_evenness,tax_abund_read" \
+  | csvtk cut -t -T -f "reference,n_reads,read_ani_mean,read_ani_std,coverage_mean,breadth,breadth_exp_ratio,norm_entropy,norm_gini,cov_evenness,tax_abund_read" \
   | csvtk sort -t -T -k "n_reads:Nr" \
   | tabview -
 ```
@@ -254,7 +259,7 @@ metaDMG config --config-file RISE505_MA873_L1-cherry-config.lca.weight-1.yaml \
   --names vanilla-organelles-virus/pkg/taxonomy/names.dmp \
   --nodes vanilla-organelles-virus/pkg/taxonomy/nodes.dmp \
   --acc2tax vanilla-organelles-virus/pkg/taxonomy/acc2taxid.map.gz \
-  --metaDMG-cpp /ifb/bin/metaDMG-cpp \
+  --metaDMG-cpp /home/ubuntu/opt/bin/metaDMG-cpp \
   --parallel-samples 1 \
   --cores-per-sample 8 \
   --output-dir RISE505_MA873_L1-cherry.tp-mdmg.lca.weight-1 \
@@ -295,7 +300,7 @@ Now we will estimate damage at reference level with the local mode:
 
 ```
 metaDMG config --config-file RISE505_MA873_L1-cherry-config.local.weight-1.yaml \
-  --metaDMG-cpp /ifb/bin/metaDMG-cpp \
+  --metaDMG-cpp /home/ubuntu/opt/bin/metaDMG-cpp \
   --parallel-samples 1 \
   --cores-per-sample 8 \
   --output-dir RISE505_MA873_L1-cherry.tp-mdmg.local.weight-1 \
@@ -357,12 +362,14 @@ We will map our putative ancient plague sequencing reads against the reference g
 Download the reference genomes
 
 ```bash
-mkdir data
-cd data
+mkdir -p ~/ebame7-adna/saturday/data
+mkdir -p ~/ebame7-adna/saturday/results
+cd ~/ebame7-adna/saturday/data
+
 wget http://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/065/GCF_000009065.1_ASM906v1/GCF_000009065.1_ASM906v1_genomic.fna.gz
 wget http://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/834/295/GCF_000834295.1_ASM83429v1/GCF_000834295.1_ASM83429v1_genomic.fna.gz
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/730/055/GCF_009730055.1_ASM973005v1/GCF_009730055.1_ASM973005v1_genomic.fna.gz
-wget wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505.fq.gz
+wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505.fq.gz
 gunzip *gz
 ```
 
@@ -380,7 +387,7 @@ cd ..
 We're now ready to map our reads. The following command will map reads using `bowtie2` in `end-to-end` mode, and stream the output into `samtools` to convert into a sorted BAM file.
 
 ```bash
-bowtie2 -x data/GCF_000009065.1_ASM906v1 -p 4 --end-to-end -U data/RISE505.fq.gz | samtools view -bh | samtools sort - > results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.bam
+bowtie2 -x data/GCF_000009065.1_ASM906v1 -p 4 --end-to-end -U data/RISE505.fq | samtools view -bh | samtools sort - > results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.bam
 ```
 
 We can get a quick summary on the resulting coverage using
@@ -411,8 +418,8 @@ samtools coverage -m results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.
 Let's map the reads to the other two reference genomes, combining converting, sorting and duplicate removal into a single command
 
 ```bash
-bowtie2 -x data/GCF_000834295.1_ASM83429v1 -p 4 --end-to-end -U data/RISE505.fq.gz | samtools view -bh | samtools sort - | samtools rmdup -s - results/RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam
-bowtie2 -x data/GCF_009730055.1_ASM973005v1 -p 4 --end-to-end -U data/RISE505.fq.gz | samtools view -bh | samtools sort - | samtools rmdup -s - results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam
+bowtie2 -x data/GCF_000834295.1_ASM83429v1 -p 4 --end-to-end -U data/RISE505.fq | samtools view -bh | samtools sort - | samtools rmdup -s - results/RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam
+bowtie2 -x data/GCF_009730055.1_ASM973005v1 -p 4 --end-to-end -U data/RISE505.fq | samtools view -bh | samtools sort - | samtools rmdup -s - results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam
 ```
 
 ### Damage estimates
