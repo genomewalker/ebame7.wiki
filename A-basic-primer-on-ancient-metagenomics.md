@@ -57,7 +57,7 @@ And extract some data we will need for the analyses:
 
 ```bash
 tar xvfz vanilla-organelles-virus.tar.gz
-tar xvfz RISE505_MA873_L1.tp-mdmg.lca.weight-1.csv.gz
+tar xvfz RISE505_MA873_L1.tp-mdmg.lca.weight-1.tar.gz
 ```
 
 
