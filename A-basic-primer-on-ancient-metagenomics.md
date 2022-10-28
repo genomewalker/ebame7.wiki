@@ -429,9 +429,9 @@ bowtie2 -x data/GCF_009730055.1_ASM973005v1 -p 4 --end-to-end -U data/RISE505.fq
 To authenticate our data we need to examine whether the mapped reads show fragment lengths and post-mortem damage patterns typical of ancient DNA. We use `mapDamage2` to compute and visualise those patterns
 
 ```bash
- mapDamage -i results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam -r data/GCF_000009065.1_ASM906v1_genomic.fna --no-stats --merge-libraries -d results/RISE505.GCF_000009065.1_ASM906v1
- mapDamage -i results/RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam -r data/GCF_000834295.1_ASM83429v1_genomic.fna --no-stats --merge-libraries -d results/RISE505.GCF_000834295.1_ASM83429v1
- mapDamage -i results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam -r data/GCF_009730055.1_ASM973005v1_genomic.fna --no-stats --merge-libraries -d results/RISE505.GCF_009730055.1_ASM973005v1
+ mapDamage -i results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam -r data/GCF_000009065.1_ASM906v1_genomic.fna --no-stats -d results/RISE505.GCF_000009065.1_ASM906v1
+ mapDamage -i results/RISE505.GCF_000834295.1_ASM83429v1.mapped.sort.rmdup.bam -r data/GCF_000834295.1_ASM83429v1_genomic.fna --no-stats -d results/RISE505.GCF_000834295.1_ASM83429v1
+ mapDamage -i results/RISE505.GCF_009730055.1_ASM973005v1.mapped.sort.rmdup.bam -r data/GCF_009730055.1_ASM973005v1_genomic.fna --no-stats -d results/RISE505.GCF_009730055.1_ASM973005v1
 ```
 
 ### Detailed coverage statistics
