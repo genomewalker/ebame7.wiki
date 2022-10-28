@@ -227,7 +227,7 @@ samtools view RISE505_MA873_L1-cherry.dedup.bam | cut -f3 | sort -u | wc -l
 # 1,627
 zcat RISE505_MA873_L1-cherry.dedup_stats.tsv.gz | sed '1d' | wc -l
 # 13
-zcat dedup_stats | sed '1d' | wc -l
+zcat RISE505_MA873_L1-cherry.dedup_stats-filtered.tsv.gz | sed '1d' | wc -l
 ```
 
 We removed quite a large number of references. FilterBAM produces a large number of values for each reference:
