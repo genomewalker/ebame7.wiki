@@ -15,14 +15,14 @@ We will reproduce some of the main analyses using the new tools we have been dev
 > Note: We will skip some of the steps as they are quite computationally expensive.
 
 ### Preparing the stage
-First let's create a folder where to work on your favorite location:
+First let's create a folder where to work on your favorite location in the VM:
 
 ```bash
 mkdir ebame7-adna
 cd ebame7-adna
 ```
 
-And the we will download the following file:
+And then we will download the following file in the VM:
 
 ```bash
 wget https://raw.githubusercontent.com/genomewalker/ebame7/main/ebame7-aDNA-tutorial/install.sh
@@ -44,11 +44,15 @@ And get some basic data:
 
 ```bash
 wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/vanilla-organelles-virus.tar.gz
-wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1.tp-mdmg.local.weight-1.csv.gz
+wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1.tp-mdmg.lca.weight-1.tar.gz
+wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1-cherry.dedup.bam
 ```
+
+And extract some data we will need for the analyses:
 
 ```bash
 tar xvfz vanilla-organelles-virus.tar.gz
+tar xvfz RISE505_MA873_L1.tp-mdmg.lca.weight-1.csv.gz
 ```
 
 
@@ -59,7 +63,7 @@ tar xvfz vanilla-organelles-virus.tar.gz
 <pre>
 wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/vanilla-organelles-virus/pkg/misc/gtdb-r202-organelles-viruses.len.map
 wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/vanilla-organelles-virus/pkg/misc/gtdb-r202-organelles-viruses.tax.tsv
-wgethttp://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1.tp-mdmg.local.weight-1.csv.gz
+wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1.tp-mdmg.lca.weight-1.csv.gz
 wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1-cherry.bam
 wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1-cherry.dedup.bam
 wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1-cherry.dedup.filtered.bam
@@ -116,7 +120,7 @@ bowtie2 -x gtdb-r202-organelles-viruses \
 <details>
   <summary>Click to download the intermediate results</summary>
 <div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto">
-<pre>wget https://raw.githubusercontent.com/genomewalker/bam-filter/master/environment.yml</pre>
+<pre>wget http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/RISE505_MA873_L1-cherry.bam</pre>
 </div>
 </details>
 
@@ -146,7 +150,15 @@ This is not a realistic example, so usually you will not get this high alignment
 4.46% overall alignment rate
 ```
 
-After we got our reads mapped and sorted, we will remove duplicates with [Picard](https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-). We already have removed many duplicates when we extended and dereplicated the reads, but is always a good idea to have a second look.
+Let's have a look how many alignments we have in the BAM file:
+
+```bash
+# 115,828,894
+samtools view RISE505_MA873_L1-cherry.bam | wc -l 
+```
+
+
+After we got our reads mapped and sorted, we will remove duplicates with [Picard](https://gatk.broadinstitute.org/hc/en-us/articles/360037052812-MarkDuplicates-Picard-). We already have removed many duplicates when we extended and dereplicated the reads, but is always need to have a second look.
 
 ```bash
 picard -Xms2g -Xmx100g MarkDuplicates \
@@ -158,8 +170,7 @@ picard -Xms2g -Xmx100g MarkDuplicates \
     -MAX_FILE_HANDLES_FOR_READ_ENDS_MAP 1000 \
     -REMOVE_DUPLICATES TRUE
 ```
-orig alns: 115828894
-dedup nalns: 114145969
+
 
 <details>
   <summary>Click to download the intermediate results</summary>
@@ -173,11 +184,12 @@ dedup nalns: 114145969
 As expected, we didn't remove so many duplicates in this reduced dataset. Let's check what happened in the real one:
 
 
-
-Now is time to remove some noise. By the mapping approach we followed, we will have lots of unspecific mappings. Also we will have references with uneven coverage or that the reads are clumped in a few regions. In the next command we will remove those references with less than 10000 reads, a breadth_exp_ratio > 0.75 and a coverage evenness > 0.25: 
+Now is time to remove some noise. As we set `-k 250` for the mapping step, we will have lots of unspecific mappings. Also we will have references with uneven coverage or that the reads are clumped in a few regions. In the next command we will remove those references with less than 10000 reads, a breadth_exp_ratio > 0.75 and a coverage evenness > 0.25: 
 
 ```bash
-filterBAM --chunk-size 1 -r gtdb-r202-organelles-viruses.len.map -N -m 8G -t 8 -n 1000 -b 0.75 -c 0.25 RISE505_MA873_L1-cherry.dedup.bam
+filterBAM --chunk-size 1 \
+  -r vanilla-organelles-virus/pkg/misc/gtdb-r202-organelles-viruses.len.map \
+  -N -m 1G -t 8 -n 10000 -b 0.75 -c 0.25 RISE505_MA873_L1-cherry.dedup.bam
 ```
 
 ```
@@ -199,25 +211,25 @@ INFO ::: 2022-10-27 15:28:20 ::: Sorting BAM file by read name...
 INFO ::: 2022-10-27 15:28:27 ::: ALL DONE.
 ```
 
-nalns: 3550583
 
 Let's see how much noise did we remove:
 
 ```bash
-# 69178
+#nalns: 3,550,583
+samtools view RISE505_MA873_L1-cherry.dedup.filtered.bam | wc -l
+# 69,178
 samtools view RISE505_MA873_L1-cherry.dedup.bam | cut -f3 | sort -u | wc -l
-# 1627
+# 1,627
 zcat RISE505_MA873_L1-cherry.dedup_stats.tsv.gz | sed '1d' | wc -l
 # 13
-zcat RISE505_MA873_L1-cherry.dedup_stats.tsv.gz | sed '1d' | wc -l
+zcat dedup_stats | sed '1d' | wc -l
 ```
 
 We removed quite a large number of references. FilterBAM produces a large number of values for each reference:
 
 ```bash
-zcat RISE505_MA873_L1.dedup_stats.tsv.gz | tabview -
+zcat RISE505_MA873_L1-cherry.dedup_stats-filtered.tsv.gz  | tabview -
 ```
-
 
 The ones that are interesting to look at are:
 
@@ -228,7 +240,7 @@ zcat RISE505_MA873_L1-cherry.dedup_stats-filtered.tsv.gz \
   | tabview -
 ```
 
-To which organisms 
+To which organisms do the accessions belong?
 
 ### Assessing damage
 
@@ -269,6 +281,14 @@ sudo /var/lib/miniconda3/envs/ebame7-aDNA-tutorial/bin/metaDMG dashboard -p 443 
 > On your browser use the VM IP address and the 443 port: xxx.xxx.xxx.xxx:443
 
 
+Let's have a look at the whole sample:
+
+Let's launch the interactive dashboard and have a look at the results:
+```bash
+sudo /var/lib/miniconda3/envs/ebame7-aDNA-tutorial/bin/metaDMG dashboard -p 443 \
+  --results RISE505_MA873_L1.tp-mdmg.lca.weight-1/results/
+```
+
 Do we have any taxa with damage?
 
 Now we will estimate damage at reference level with the local mode:
@@ -287,7 +307,7 @@ metaDMG config --config-file RISE505_MA873_L1-cherry-config.local.weight-1.yaml 
 
 Let's compute:
 ```bash 
-metaDMG compute RISE505_MA873_L1-cherry-config.local.yaml
+metaDMG compute RISE505_MA873_L1-cherry-config.local.weight-1.yaml
 ```
 
 And we will export the results to a CSV:
