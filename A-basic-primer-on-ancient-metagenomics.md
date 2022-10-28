@@ -353,6 +353,12 @@ In this tutorial we will analyse ancient plague DNA.
 
 ### Set up
 
+First load the environment if not loaded:
+
+```
+conda activate ebame7-aDNA-tutorial
+```
+
 We will map our putative ancient plague sequencing reads against the reference genomes of three different species of Yersinia
 
 - *Yersinia pestis*, the causative agent of plague (`GCF000009065.1`)
