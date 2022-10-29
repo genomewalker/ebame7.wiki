@@ -141,6 +141,8 @@ Let's see if we can learn something from these genes of unknown function, i.e., 
 git clone https://github.com/genomewalker/ebame7.git
 ```
 
+> In case you don't have git in your computer you can get the files downloading the zipped repo from [here](https://codeload.github.com/genomewalker/ebame7/zip/refs/heads/main)
+
 If you have RStudio open the `.Rproj`, if not you will find the code we will use in this [file](https://github.com/genomewalker/ebame7/blob/main/ebame7-unknowns-tutorial/scripts/ebame7-tutorial.R).
 
 Follow the instructions in the [README](https://github.com/genomewalker/ebame7/tree/main/ebame7-unknowns-tutorial) to start exploring the Unknown.
