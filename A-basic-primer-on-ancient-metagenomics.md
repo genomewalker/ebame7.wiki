@@ -465,4 +465,4 @@ We compute coverage histograms for all features in the `gff` file using
 samtools view -q20 -bh results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.bam | bedtools coverage -a data/GCF_000009065.1_ASM906v1_genomic.gff -b stdin -hist > results/RISE505.GCF_000009065.1_ASM906v1.mapped.sort.rmdup.genes.coverage.tsv
 ```
 
-Now we have all primary results in place for further analysis and visualisation using R
+Now we have all primary results in place for further analysis and visualisation using R. You can download the necessary data and scripts to your computer using one of the following links [zip](http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/ancient_pathogens.zip) or [tar.gz](http://files.metagenomics.eu/ebame7/ebame7-aDNA-tutorials/ancient_pathogens.tar.gz)
